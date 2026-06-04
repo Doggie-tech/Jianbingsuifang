@@ -1,212 +1,55 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>尖兵项目｜随访量表</title>
-  <style>
-    :root{
-      --bg:#f6f2f8; --card:#fff; --ink:#252233; --line:#ebe5f0;
-      --purple:#5f4b8b; --mint:#dff0eb; --lav:#e8e0fa; --pink:#f5d7e3;
-      --shadow:0 10px 28px rgba(87,72,121,.10);
-    }
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    body{
-      margin:0;
-      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
-      color:var(--ink);
-      background:var(--bg);
-    }
-    .wrap{
-      max-width:980px;
-      margin:0 auto;
-      padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 12px);
-    }
-    .tabs{
-      position:sticky;top:0;z-index:10;
-      display:flex;gap:8px;overflow-x:auto;
-      padding:8px;
-      background:rgba(246,242,248,.92);
-      backdrop-filter:blur(12px);
-    }
-    .tabs::-webkit-scrollbar,.slider::-webkit-scrollbar{display:none}
-    .tab{
-      flex:0 0 auto;
-      border:1px solid var(--line);
-      background:#fff;
-      color:#625c70;
-      border-radius:999px;
-      padding:12px 18px;
-      font-size:17px;
-      font-weight:900;
-    }
-    .tab.active{
-      color:var(--purple);
-      border-color:transparent;
-      background:linear-gradient(90deg,var(--mint),var(--lav),var(--pink));
-      box-shadow:0 6px 16px rgba(117,96,170,.15);
-    }
-    .slider{
-      display:flex;
-      overflow-x:auto;
-      scroll-snap-type:x mandatory;
-      scroll-behavior:smooth;
-      gap:10px;
-      padding:4px 0 12px;
-    }
-    .slide{
-      flex:0 0 100%;
-      min-width:100%;
-      scroll-snap-align:start;
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:26px;
-      padding:16px;
-      box-shadow:var(--shadow);
-    }
-    .head{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      margin-bottom:12px;
-    }
-    h1{
-      margin:0;
-      font-size:28px;
-      line-height:1.15;
-    }
-    .count{
-      flex:0 0 auto;
-      padding:10px 14px;
-      border-radius:18px;
-      background:linear-gradient(90deg,var(--mint),var(--lav),var(--pink));
-      color:var(--purple);
-      font-size:18px;
-      font-weight:900;
-    }
-    .list{display:grid;gap:9px}
-    .item{
-      display:flex;
-      gap:12px;
-      align-items:center;
-      padding:13px 14px;
-      border:1px solid var(--line);
-      border-radius:18px;
-      background:#fcfbfe;
-      font-size:19px;
-      line-height:1.35;
-    }
-    .num{
-      flex:0 0 30px;
-      height:30px;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      border-radius:10px;
-      background:linear-gradient(180deg,#f3f6ff,#fff1f7);
-      color:var(--purple);
-      font-weight:900;
-      font-size:14px;
-    }
-    .dots{
-      display:flex;
-      justify-content:center;
-      gap:8px;
-      padding-bottom:6px;
-    }
-    .dots button{
-      width:10px;height:10px;
-      border:0;border-radius:999px;
-      background:#d6d0e1;
-      padding:0;
-    }
-    .dots button.active{
-      width:28px;
-      background:linear-gradient(90deg,#d8ebe4,#dfd3f7,#efcad7);
-    }
-    @media (max-width:640px){
-      .tab{font-size:16px;padding:11px 16px}
-      .slide{border-radius:22px;padding:13px}
-      h1{font-size:24px}
-      .item{font-size:17px;padding:12px}
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>尖兵项目｜基线与随访量表</title>
+<style>
+:root{--bg:#f6f2f8;--card:#fff;--ink:#252233;--line:#ebe5f0;--purple:#5f4b8b;--mint:#dff0eb;--lav:#e8e0fa;--pink:#f5d7e3;--shadow:0 10px 28px rgba(87,72,121,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 12px)}
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:8px;background:rgba(246,242,248,.92);backdrop-filter:blur(12px)}
+.tabs::-webkit-scrollbar,.slider::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#625c70;border-radius:999px;padding:12px 18px;font-size:17px;font-weight:900}
+.tab.active{color:var(--purple);border-color:transparent;background:linear-gradient(90deg,var(--mint),var(--lav),var(--pink));box-shadow:0 6px 16px rgba(117,96,170,.15)}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:10px;padding:4px 0 12px}
+.slide{flex:0 0 100%;min-width:100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:var(--shadow)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+h1{margin:0;font-size:28px;line-height:1.15}
+.count{flex:0 0 auto;padding:10px 14px;border-radius:18px;background:linear-gradient(90deg,var(--mint),var(--lav),var(--pink));color:var(--purple);font-size:18px;font-weight:900}
+.list{display:grid;gap:9px}
+.item{display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:18px;background:#fcfbfe;font-size:19px;line-height:1.35}
+.num{flex:0 0 30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(180deg,#f3f6ff,#fff1f7);color:var(--purple);font-weight:900;font-size:14px}
+.dots{display:flex;justify-content:center;gap:8px;padding-bottom:6px}
+.dots button{width:10px;height:10px;border:0;border-radius:999px;background:#d6d0e1;padding:0}
+.dots button.active{width:28px;background:linear-gradient(90deg,#d8ebe4,#dfd3f7,#efcad7)}
+@media (max-width:640px){.tab{font-size:16px;padding:11px 16px}.slide{border-radius:22px;padding:13px}h1{font-size:24px}.item{font-size:17px;padding:12px}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <nav class="tabs" id="tabs"></nav>
-    <section class="slider" id="slider"></section>
-    <div class="dots" id="dots"></div>
-  </main>
-
-  <script>
-    const data = [
-      {title:'第一次随访', short:'第1次', items:['HAMD Hamilton 抑郁量表','YMRS 杨氏躁狂评定量表','tDCS-SAE 不良事件调查量表','VRSQ 虚拟现实晕动症问卷','VAS-Scales 设备可用性量表']},
-      {title:'第二次随访', short:'第2次', items:['HAMD Hamilton 抑郁量表','YMRS 杨氏躁狂评定量表','tDCS-SAE 不良事件调查量表','VRSQ 虚拟现实晕动症问卷','VAS-Scales 设备可用性量表','HAMA Hamilton 焦虑量表','GAD-7','PHQ-9 抑郁','GAF 大体功能评定量表','CGI 临床疗效总量表']},
-      {title:'第三次随访', short:'第3次', items:['HAMD Hamilton 抑郁量表','YMRS 杨氏躁狂评定量表','tDCS-SAE 不良事件调查量表','VRSQ 虚拟现实晕动症问卷','VAS-Scales 设备可用性量表']},
-      {title:'第四次随访', short:'第4次', items:['YMRS 杨氏躁狂评定量表','GAF 大体功能评定量表','HAMD Hamilton 抑郁量表','HAMA Hamilton 焦虑量表','CGI 临床疗效总量表','RRS 反刍反应量表','SDS 席汉残疾评定量表','SHAPS 斯奈思-汉密尔顿快感量表','FFMQ 五因素正念量表','GAD-7','PHQ-9 抑郁','PSQI 匹兹堡睡眠质量指数','tDCS-SAE 不良事件调查量表','VRSQ 虚拟现实晕动症问卷','VAS-Scales 设备可用性量表']},
-      {title:'第五次随访', short:'第5次', items:['YMRS 杨氏躁狂评定量表','GAF 大体功能评定量表','HAMD Hamilton 抑郁量表','HAMA Hamilton 焦虑量表','CGI 临床疗效总量表','RRS 反刍反应量表','SDS 席汉残疾评定量表','SHAPS 斯奈思-汉密尔顿快感量表','FFMQ 五因素正念量表','GAD-7','PHQ-9 抑郁','PSQI 匹兹堡睡眠质量指数']},
-      {title:'第六次随访', short:'第6次', items:['YMRS 杨氏躁狂评定量表','GAF 大体功能评定量表','HAMD Hamilton 抑郁量表','HAMA Hamilton 焦虑量表','CGI 临床疗效总量表','SDS 席汉残疾评定量表','GAD-7','PHQ-9 抑郁','PSQI 匹兹堡睡眠质量指数']},
-      {title:'第七次随访', short:'第7次', items:['YMRS 杨氏躁狂评定量表','GAF 大体功能评定量表','HAMD Hamilton 抑郁量表','HAMA Hamilton 焦虑量表','CGI 临床疗效总量表','SDS 席汉残疾评定量表','GAD-7','PHQ-9 抑郁','PSQI 匹兹堡睡眠质量指数']}
-    ];
-
-    const tabs = document.getElementById('tabs');
-    const slider = document.getElementById('slider');
-    const dots = document.getElementById('dots');
-
-    data.forEach((x, i) => {
-      const tab = document.createElement('button');
-      tab.className = 'tab' + (i===0 ? ' active' : '');
-      tab.textContent = x.short;
-      tab.dataset.index = i;
-      tabs.appendChild(tab);
-
-      const slide = document.createElement('section');
-      slide.className = 'slide';
-      slide.innerHTML = `
-        <div class="head">
-          <h1>${x.title}</h1>
-          <div class="count">${x.items.length}项</div>
-        </div>
-        <div class="list">
-          ${x.items.map((item, n) => `<div class="item"><span class="num">${n+1}</span><span>${item}</span></div>`).join('')}
-        </div>
-      `;
-      slider.appendChild(slide);
-
-      const dot = document.createElement('button');
-      dot.className = i===0 ? 'active' : '';
-      dot.dataset.index = i;
-      dots.appendChild(dot);
-    });
-
-    const tabEls = Array.from(document.querySelectorAll('.tab'));
-    const dotEls = Array.from(document.querySelectorAll('.dots button'));
-
-    function activate(index){
-      tabEls.forEach((el,i)=>el.classList.toggle('active', i===index));
-      dotEls.forEach((el,i)=>el.classList.toggle('active', i===index));
-      tabEls[index]?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
-    }
-    function goTo(index){
-      slider.scrollTo({left:index * slider.clientWidth, behavior:'smooth'});
-      activate(index);
-    }
-    tabEls.forEach(el => el.addEventListener('click', ()=>goTo(Number(el.dataset.index))));
-    dotEls.forEach(el => el.addEventListener('click', ()=>goTo(Number(el.dataset.index))));
-
-    let ticking=false;
-    slider.addEventListener('scroll', ()=>{
-      if(!ticking){
-        requestAnimationFrame(()=>{
-          const index = Math.round(slider.scrollLeft / slider.clientWidth);
-          activate(index);
-          ticking=false;
-        });
-        ticking=true;
-      }
-    });
-  </script>
+<main class="wrap">
+<nav class="tabs" id="tabs"></nav>
+<section class="slider" id="slider"></section>
+<div class="dots" id="dots"></div>
+</main>
+<script>
+const data = [{"title": "基线", "short": "基线", "items": ["YMRS 杨氏躁狂评定量表", "GAF 大体功能评定量表", "HAMD Hamilton 抑郁量表", "HAMA Hamilton 焦虑量表", "CGI 临床疗效总量表", "RRS 反刍反应量表", "SDS 席汉残疾评定量表", "SHAPS 斯奈思-汉密尔顿快感量表", "FFMQ 五因素正念量表", "GAD-7", "PHQ-9 抑郁", "PSQI 匹兹堡睡眠质量指数", "CTQ 儿童期虐待问卷", "LES 生活事件量表"]}, {"title": "第一次随访", "short": "第1次", "items": ["HAMD Hamilton 抑郁量表", "YMRS 杨氏躁狂评定量表", "tDCS-SAE 不良事件调查量表", "VRSQ 虚拟现实晕动症问卷", "VAS-Scales 设备可用性量表"]}, {"title": "第二次随访", "short": "第2次", "items": ["HAMD Hamilton 抑郁量表", "YMRS 杨氏躁狂评定量表", "tDCS-SAE 不良事件调查量表", "VRSQ 虚拟现实晕动症问卷", "VAS-Scales 设备可用性量表", "HAMA Hamilton 焦虑量表", "GAD-7", "PHQ-9 抑郁", "GAF 大体功能评定量表", "CGI 临床疗效总量表"]}, {"title": "第三次随访", "short": "第3次", "items": ["HAMD Hamilton 抑郁量表", "YMRS 杨氏躁狂评定量表", "tDCS-SAE 不良事件调查量表", "VRSQ 虚拟现实晕动症问卷", "VAS-Scales 设备可用性量表"]}, {"title": "第四次随访", "short": "第4次", "items": ["YMRS 杨氏躁狂评定量表", "GAF 大体功能评定量表", "HAMD Hamilton 抑郁量表", "HAMA Hamilton 焦虑量表", "CGI 临床疗效总量表", "RRS 反刍反应量表", "SDS 席汉残疾评定量表", "SHAPS 斯奈思-汉密尔顿快感量表", "FFMQ 五因素正念量表", "GAD-7", "PHQ-9 抑郁", "PSQI 匹兹堡睡眠质量指数", "tDCS-SAE 不良事件调查量表", "VRSQ 虚拟现实晕动症问卷", "VAS-Scales 设备可用性量表"]}, {"title": "第五次随访", "short": "第5次", "items": ["YMRS 杨氏躁狂评定量表", "GAF 大体功能评定量表", "HAMD Hamilton 抑郁量表", "HAMA Hamilton 焦虑量表", "CGI 临床疗效总量表", "RRS 反刍反应量表", "SDS 席汉残疾评定量表", "SHAPS 斯奈思-汉密尔顿快感量表", "FFMQ 五因素正念量表", "GAD-7", "PHQ-9 抑郁", "PSQI 匹兹堡睡眠质量指数"]}, {"title": "第六次随访", "short": "第6次", "items": ["YMRS 杨氏躁狂评定量表", "GAF 大体功能评定量表", "HAMD Hamilton 抑郁量表", "HAMA Hamilton 焦虑量表", "CGI 临床疗效总量表", "SDS 席汉残疾评定量表", "GAD-7", "PHQ-9 抑郁", "PSQI 匹兹堡睡眠质量指数"]}, {"title": "第七次随访", "short": "第7次", "items": ["YMRS 杨氏躁狂评定量表", "GAF 大体功能评定量表", "HAMD Hamilton 抑郁量表", "HAMA Hamilton 焦虑量表", "CGI 临床疗效总量表", "SDS 席汉残疾评定量表", "GAD-7", "PHQ-9 抑郁", "PSQI 匹兹堡睡眠质量指数"]}];
+const tabs=document.getElementById('tabs'), slider=document.getElementById('slider'), dots=document.getElementById('dots');
+data.forEach((x,i)=>{
+ const tab=document.createElement('button');
+ tab.className='tab'+(i===0?' active':''); tab.textContent=x.short; tab.dataset.index=i; tabs.appendChild(tab);
+ const slide=document.createElement('section'); slide.className='slide';
+ slide.innerHTML=`<div class="head"><h1>${x.title}</h1><div class="count">${x.items.length}项</div></div><div class="list">${x.items.map((item,n)=>`<div class="item"><span class="num">${n+1}</span><span>${item}</span></div>`).join('')}</div>`;
+ slider.appendChild(slide);
+ const dot=document.createElement('button'); dot.className=i===0?'active':''; dot.dataset.index=i; dots.appendChild(dot);
+});
+const tabEls=Array.from(document.querySelectorAll('.tab')), dotEls=Array.from(document.querySelectorAll('.dots button'));
+function activate(index){tabEls.forEach((el,i)=>el.classList.toggle('active',i===index));dotEls.forEach((el,i)=>el.classList.toggle('active',i===index));tabEls[index]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+function goTo(index){slider.scrollTo({left:index*slider.clientWidth,behavior:'smooth'});activate(index)}
+tabEls.forEach(el=>el.addEventListener('click',()=>goTo(Number(el.dataset.index))));
+dotEls.forEach(el=>el.addEventListener('click',()=>goTo(Number(el.dataset.index))));
+let ticking=false;slider.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(()=>{activate(Math.round(slider.scrollLeft/slider.clientWidth));ticking=false});ticking=true}});
+</script>
 </body>
 </html>
